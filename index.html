@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tavern · Лист героя</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-class="rogue" data-theme="dark">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><img src="icon.svg" width="32" height="32" alt=""> Tavern</div>
+      <div class="row">
+        <button class="icon-btn" data-do="dice" aria-label="Кубики"></button>
+        <button class="icon-btn" data-do="themes" aria-label="Тема оформления"></button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <nav class="tabs" aria-label="Разделы"></nav>
+  </div>
+  <dialog class="sheet" aria-labelledby="sheet-title"></dialog>
+  <div class="toast" role="status" hidden></div>
+</body>
+</html>
+

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Tavern</title>
+  <defs>
+    <linearGradient id="gold" x2=".2" y2="1">
+      <stop stop-color="#fff0b5"/><stop offset=".54" stop-color="#ffce6b"/><stop offset="1" stop-color="#ce832d"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#171323"/>
+  <path fill="#493552" d="M64 8 15 36 42 30ZM113 36 92 86 113 92ZM15 92 36 86 64 120Z"/>
+  <path fill="none" stroke="#e9b564" stroke-width="4" stroke-linejoin="round" d="M64 8 113 36V92L64 120 15 92V36ZM15 36 42 30 64 8 86 30 113 36 92 86 113 92M15 36 36 86 15 92M36 86 64 120 92 86"/>
+  <path fill="url(#gold)" d="M32 38 64 32 96 38 89 59 83 48 73 46V78L79 82 64 100 49 82 55 78V46L45 48 39 59Z"/>
+</svg>
