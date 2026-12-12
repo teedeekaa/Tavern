@@ -334,18 +334,27 @@ main.addEventListener('click',event=>{
 function swipe(surface, onEnd) {
   let start;
   surface.addEventListener('touchstart',event=>{
-    start = event.touches.length===1 && !event.target.closest('input,.adjust') ? event.touches[0] : null;
+    start = null;
+    if (event.touches.length!==1 || event.target.closest('input,.adjust')) return;
+    if (surface===document && (sheet.open || sheet.contains(event.target))) return;
+    const {clientX,clientY,identifier} = event.touches[0];
+    start = {clientX,clientY,identifier};
   },{passive:true});
   surface.addEventListener('touchcancel',()=>start=null);
   surface.addEventListener('touchend',event=>{
     if (!start) return;
     const end = event.changedTouches[0];
+    if (event.touches.length || end.identifier!==start.identifier) {
+      start = null;
+      return;
+    }
     const x = end.clientX-start.clientX, y = end.clientY-start.clientY;
     start = null;
     if (onEnd(x,y) && event.cancelable) event.preventDefault();
   },{passive:false});
 }
-swipe(main,(x,y)=>{
+swipe(document,(x,y)=>{
+  if (sheet.open) return;
   if (Math.abs(x)<70 || Math.abs(x)<2*Math.abs(y)) return;
   const next = hero.tabs[hero.tabs.indexOf(currentTab())-Math.sign(x)];
   if (next) navigate(next);
