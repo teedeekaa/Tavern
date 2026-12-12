@@ -1,7 +1,7 @@
 const root=self.registration.scope
 const prefix='tavern:'+root+':'
-const cacheName=prefix+'56f39fc995c04770'
-const assets=new Set(["assets/index-B3T2Abxd.css","assets/index-LCbvW33e.js","icon-180.png","icon-192.png","icon-512.png","icon.svg","index.html","mage.webp","manifest.webmanifest","rogue.webp"].map(name=>new URL(name,root).href))
+const cacheName=prefix+'36e12630fbbcdc6e'
+const assets=new Set(["assets/index-BSfxLTnm.css","assets/index-CFtP-Hvk.js","icon-180.png","icon-192.png","icon-512.png","icon.svg","index.html","mage.webp","manifest.webmanifest","rogue.webp"].map(name=>new URL(name,root).href))
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(cacheName)
   await cache.addAll([...assets].map(url=>new Request(url,{cache:'reload'})))
